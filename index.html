@@ -1,9 +1,11 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>flit · flight trials</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{--paper: #0b1f8a;--paper-deep: #08176b;--chalk: #e6ecff;--chalk-2: rgba(230,236,255,.74);--chalk-3: rgba(230,236,255,.28);--grid: rgba(230,236,255,.06);--grid-major: rgba(230,236,255,.12);--flit: #ff6700;--best: #2aa6d8;--pad: 26px;--font: 'Pixelify Sans',ui-monospace,monospace}*{box-sizing: border-box}html{background: var(--paper)}body{margin: 0;color: var(--chalk);font: 500 16px/1.45 var(--font);padding: 12px;letter-spacing: .02em;background: linear-gradient(var(--grid-major) 2px,transparent 2px) 0 0 / 80px 80px,linear-gradient(90deg,var(--grid-major) 2px,transparent 2px) 0 0 / 80px 80px,linear-gradient(var(--grid) 2px,transparent 2px) 0 0 / 16px 16px,linear-gradient(90deg,var(--grid) 2px,transparent 2px) 0 0 / 16px 16px,var(--paper)}.sheet{height: calc(100vh - 24px);border: 2px solid var(--chalk-2);box-shadow: 0 0 0 4px var(--paper),0 0 0 6px var(--chalk-3);display: grid;grid-template-columns: auto minmax(0,860px);gap: 44px;justify-content: center;padding: var(--pad)}canvas{image-rendering: pixelated;image-rendering: crisp-edges}.plate{display: flex;flex-direction: column;gap: 14px;min-height: 0}#window{height: calc(100vh - 24px - 2 * var(--pad) - 4px - 112px);aspect-ratio: 288 / 512;border: 2px solid var(--chalk);flex: none}#game{width: 100%;height: 100%;display: block}.controls{width: 0;min-width: 100%;display: grid;grid-template-columns: auto 1fr auto;align-items: center;gap: 4px 12px}.controls label{font-weight: 700;font-size: 17px}.speedbox{display: flex;align-items: center;border: 2px solid var(--chalk-2);height: 30px}.speedbox input{width: 5.5ch;background: transparent;border: 0;color: var(--chalk);font: 700 17px var(--font);text-align: right;padding: 0 2px 0 6px;-moz-appearance: textfield}.speedbox input::-webkit-inner-spin-button{-webkit-appearance: none}.speedbox span{padding-right: 7px;font-weight: 700}.speedbox.fast input,.speedbox.fast span{color: var(--flit)}.speedbox:focus-within{outline: 2px dashed var(--flit);outline-offset: 2px}.speedbox input:focus{outline: none}.ticks{grid-column: 2;display: flex;justify-content: space-between;padding: 0 6px;font-size: 13px;color: rgba(230,236,255,.8)}.ticks span{width: 0;display: flex;justify-content: center}.foot{grid-column: 1 / -1;display: flex;justify-content: space-between;align-items: center;gap: 12px;margin-top: 8px}.foot small{color: rgba(230,236,255,.8);font-size: 14px;line-height: 1.3}input[type=range]{-webkit-appearance: none;appearance: none;width: 100%;height: 24px;background: transparent;margin: 0;cursor: pointer}input[type=range]::-webkit-slider-runnable-track{height: 2px;background: var(--chalk-2)}input[type=range]::-moz-range-track{height: 2px;background: var(--chalk-2)}input[type=range]::-webkit-slider-thumb{-webkit-appearance: none;width: 12px;height: 18px;margin-top: -8px;background: var(--chalk);border: 2px solid var(--paper);box-shadow: 0 0 0 2px var(--chalk)}input[type=range]::-moz-range-thumb{width: 8px;height: 14px;background: var(--chalk);border: 2px solid var(--paper);border-radius: 0;box-shadow: 0 0 0 2px var(--chalk)}input[type=range]:focus-visible{outline: 2px dashed var(--flit);outline-offset: 3px}button{font: 700 15px/1 var(--font);color: var(--chalk);background: var(--paper);cursor: pointer;white-space: nowrap;border: 2px solid var(--chalk-2);padding: 7px 12px 8px;box-shadow: 3px 3px 0 var(--chalk-3)}button:hover{border-color: var(--flit);color: var(--flit)}button:active{transform: translate(2px,2px);box-shadow: 1px 1px 0 var(--chalk-3)}button:focus-visible{outline: 2px dashed var(--flit);outline-offset: 3px}main{display: grid;grid-template-rows: auto auto minmax(0,1fr) auto;gap: 20px;min-height: 0;min-width: 0}header h1{font-weight: 700;font-size: 64px;line-height: .85;margin: 0 0 10px;letter-spacing: -0.01em}header h1 span{color: var(--flit)}.status{font-size: 23px;font-weight: 500;line-height: 1.2;margin: 0}.status b{font-weight: 700;color: var(--flit)}.lede{margin: 6px 0 0;color: var(--chalk-2);font-size: 16px;max-width: 64ch}figure{margin: 0;position: relative;display: flex;flex-direction: column;min-height: 0}.fig-head{display: flex;justify-content: space-between;align-items: baseline;flex-wrap: wrap;gap: 4px 14px;border-bottom: 2px solid var(--chalk-3);padding-bottom: 4px;margin-bottom: 10px}.fig-head h2{font-size: 18px;font-weight: 700;margin: 0}.fig-head h2 small{font-size: 15px;font-weight: 500;color: var(--chalk-2);margin-left: 8px}.legend{display: flex;gap: 14px;color: var(--chalk-2);font-size: 15px}.legend i{display: inline-block;width: 14px;height: 4px;vertical-align: middle;margin-right: 6px}.plot{position: relative;flex: 1;min-height: 120px}.plot canvas{position: absolute;inset: 0;width: 100%;height: 100%}#curve{touch-action: pan-y;cursor: crosshair}button.mini{font-size: 14px;padding: 3px 8px 4px;box-shadow: 2px 2px 0 var(--chalk-3);margin-left: auto}.legend{margin-left: auto}button.mini:not([hidden]) + .legend{margin-left: 0}.labels{position: absolute;inset: 0;pointer-events: none;font-size: 14px;color: rgba(230,236,255,.8)}.labels span{position: absolute;white-space: nowrap;line-height: 1}#birds{display: grid;grid-template-columns: repeat(12,1fr);gap: 4px}#birds button{all: unset;cursor: pointer;padding: 2px 0;border: 2px solid transparent}#birds button:focus-visible{outline: 2px dashed var(--flit)}#birds .sel{border-color: var(--chalk)}#birds button:hover{border-color: var(--chalk-3)}#birds div,#birds button{text-align: center;font-size: 15px;font-weight: 700;color: var(--chalk-3);min-height: 36px;font-variant-numeric: tabular-nums}#birds svg{display: block;margin: 0 auto 4px;width: 32px;height: 20px;shape-rendering: crispEdges}#birds .flying{color: var(--chalk)}#birds .champ{color: var(--flit)}#tip{position: absolute;pointer-events: none;background: var(--paper-deep);border: 2px solid var(--chalk-2);padding: 6px 10px;font-size: 15px;display: none;white-space: nowrap;line-height: 1.45;z-index: 1}.bottom{display: grid;grid-template-columns: minmax(0,1fr) 300px;gap: 30px;align-items: end}.bottom .plot{flex: none;height: 136px;min-height: 0}.titleblock{border: 2px solid var(--chalk-2);display: grid;grid-template-columns: 1fr 1fr;margin: 0}.titleblock div{padding: 6px 10px 7px}.titleblock div:nth-child(odd){border-right: 2px solid var(--chalk-3)}.titleblock div:nth-child(-n+2){border-bottom: 2px solid var(--chalk-3)}.titleblock dt{font-size: 14px;color: rgba(230,236,255,.8)}.titleblock dd{margin: 1px 0 0;font-size: 22px;font-weight: 700;font-variant-numeric: tabular-nums}#net{position: fixed;top: 22px;left: 50%;transform: translateX(-50%);background: var(--paper-deep);border: 2px solid var(--chalk-2);color: var(--chalk);padding: 6px 14px;font-size: 14px;display: none;z-index: 2}@media (max-height: 760px) and (min-width: 901px){:root{--pad: 18px}header h1{font-size: 50px;margin-bottom: 6px}.status{font-size: 20px}main{gap: 13px}.bottom .plot{height: 112px}.titleblock dd{font-size: 19px}}@media (max-width: 900px){body{padding: 8px}.sheet{height: auto;grid-template-columns: minmax(0,1fr);padding: 18px 14px;gap: 28px}#window{height: auto;width: min(100%,calc(64vh * 288 / 512));margin: 0 auto}.controls{width: min(100%,440px);margin: 0 auto}main{grid-template-rows: none}header h1{font-size: 56px}.plot{min-height: 220px}.bottom{grid-template-columns: minmax(0,1fr)}.bottom .plot{height: 150px}#birds svg{width: 22px;height: 14px}#birds div{font-size: 13px}}</style></head><body><div id="net" role="status"></div><div class="sheet"><section class="plate" aria-label="Live flight"><div id="window"><canvas id="game" width="288" height="512" role="img" aria-label="Twelve pixel birds flying between pillars"></canvas></div><div class="controls"><label for="speedIn">Speed</label><input type="range" id="speedIn" min="0" max="700" step="1" value="100" aria-label="Speed, from 0.1 to 1,000,000 times"><div class="speedbox" id="speedBox"><input id="speedNum" type="text" inputmode="decimal" value="1" aria-label="Exact speed, 0.1 to 1M (k and M work)"><span>×</span></div><div class="ticks" aria-hidden="true"><span></span><span>1</span><span></span><span>100</span><span></span><span>10k</span><span></span><span>1M</span></div><div class="foot"><small id="shared">Speed and start over are shared with everyone.</small><button id="reset" type="button">Start over</button></div></div></section><main><header><h1>flit<span>.</span></h1><p class="status" id="status">Waking up…</p><p class="lede" id="lede">Twelve birds with 31-number brains learn to fly by trial and error. Orange is the current best guess; the pale ones are variations of it. Every generation the course gets half a gap longer, so the best possible score climbs at a steady rate.</p></header><figure><div class="fig-head"><h2>This generation <small>click one to watch it alone</small></h2><button id="showAll" class="mini" type="button" hidden>Show all 12</button></div><div id="birds"></div></figure><figure><div class="fig-head"><h2>Learning curve <small>gaps per flight · scroll or pinch to zoom</small></h2><button id="zoomAll" class="mini" type="button" hidden>Show all</button><div class="legend"><span><i style="background:var(--flit)"></i>average bird</span><span><i style="background:var(--best)"></i>best bird</span><span><i style="background:repeating-linear-gradient(90deg,var(--chalk) 0 4px,transparent 4px 8px)"></i>course length</span></div></div><div class="plot" id="curvePlot"><canvas id="curve"></canvas><div class="labels" id="curveLabels"></div></div><div id="tip"></div></figure><div class="bottom"><figure><div class="fig-head"><h2>Brain <small id="brainWho">of the orange bird</small></h2></div><div class="plot" id="brainPlot"><canvas id="brain"></canvas><div class="labels" id="brainLabels"></div></div></figure><dl class="titleblock"><div><dt>Generation</dt><dd id="tGen">–</dd></div><div><dt>Best flight ever</dt><dd id="tRec">–</dd></div><div><dt>Flights so far</dt><dd id="tAtt">–</dd></div><div><dt>Time in the air</dt><dd id="tTime">–</dd></div></dl></div></main></div><script>(function (root) {
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>flit · flight trials</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{--paper: #0b1f8a;--paper-deep: #08176b;--chalk: #e6ecff;--chalk-2: rgba(230,236,255,.74);--chalk-3: rgba(230,236,255,.28);--grid: rgba(230,236,255,.06);--grid-major: rgba(230,236,255,.12);--flit: #ff7a6b;--coral: #ff7a6b;--gold: #ffd34d;--best: #2aa6d8;--pad: 26px;--font: 'Pixelify Sans',ui-monospace,monospace}*{box-sizing: border-box}html{background: var(--paper)}body{margin: 0;color: var(--chalk);font: 500 16px/1.45 var(--font);padding: 12px;letter-spacing: .02em;background: linear-gradient(var(--grid-major) 2px,transparent 2px) 0 0 / 80px 80px,linear-gradient(90deg,var(--grid-major) 2px,transparent 2px) 0 0 / 80px 80px,linear-gradient(var(--grid) 2px,transparent 2px) 0 0 / 16px 16px,linear-gradient(90deg,var(--grid) 2px,transparent 2px) 0 0 / 16px 16px,var(--paper)}.sheet{height: calc(100vh - 24px);border: 2px solid var(--chalk-2);box-shadow: 0 0 0 4px var(--paper),0 0 0 6px var(--chalk-3);display: grid;grid-template-columns: auto minmax(0,860px);gap: 44px;justify-content: center;padding: var(--pad)}canvas{image-rendering: pixelated;image-rendering: crisp-edges}.plate{display: flex;flex-direction: column;gap: 14px;min-height: 0}#window{height: calc(100vh - 24px - 2 * var(--pad) - 4px - 152px);aspect-ratio: 288 / 512;border: 2px solid var(--chalk);flex: none}#game{width: 100%;height: 100%;display: block}.controls{width: 0;min-width: 100%;display: grid;grid-template-columns: auto 1fr auto;align-items: center;gap: 4px 12px}.controls label{font-weight: 700;font-size: 17px}.speedbox{display: flex;align-items: center;border: 2px solid var(--chalk-2);height: 30px}.speedbox input{width: 5.5ch;background: transparent;border: 0;color: var(--chalk);font: 700 17px var(--font);text-align: right;padding: 0 2px 0 6px;-moz-appearance: textfield}.speedbox input::-webkit-inner-spin-button{-webkit-appearance: none}.speedbox span{padding-right: 7px;font-weight: 700}.speedbox.fast input,.speedbox.fast span{color: var(--flit)}.speedbox:focus-within{outline: 2px dashed var(--flit);outline-offset: 2px}.speedbox input:focus{outline: none}.ticks{grid-column: 2;display: flex;justify-content: space-between;padding: 0 6px;font-size: 13px;color: rgba(230,236,255,.8)}.ticks span{width: 0;display: flex;justify-content: center}.foot{grid-column: 1 / -1;display: flex;justify-content: space-between;align-items: center;gap: 12px;margin-top: 8px}.foot small{color: rgba(230,236,255,.8);font-size: 14px;line-height: 1.3}input[type=range]{-webkit-appearance: none;appearance: none;width: 100%;height: 24px;background: transparent;margin: 0;cursor: pointer}input[type=range]::-webkit-slider-runnable-track{height: 2px;background: var(--chalk-2)}input[type=range]::-moz-range-track{height: 2px;background: var(--chalk-2)}input[type=range]::-webkit-slider-thumb{-webkit-appearance: none;width: 12px;height: 18px;margin-top: -8px;background: var(--chalk);border: 2px solid var(--paper);box-shadow: 0 0 0 2px var(--chalk)}input[type=range]::-moz-range-thumb{width: 8px;height: 14px;background: var(--chalk);border: 2px solid var(--paper);border-radius: 0;box-shadow: 0 0 0 2px var(--chalk)}input[type=range]:focus-visible{outline: 2px dashed var(--flit);outline-offset: 3px}button{font: 700 15px/1 var(--font);color: var(--chalk);background: var(--paper);cursor: pointer;white-space: nowrap;border: 2px solid var(--chalk-2);padding: 7px 12px 8px;box-shadow: 3px 3px 0 var(--chalk-3)}button:hover{border-color: var(--flit);color: var(--flit)}button:active{transform: translate(2px,2px);box-shadow: 1px 1px 0 var(--chalk-3)}button:focus-visible{outline: 2px dashed var(--flit);outline-offset: 3px}main{display: grid;grid-template-rows: auto auto minmax(0,1fr) auto;gap: 20px;min-height: 0;min-width: 0}header h1{font-weight: 700;font-size: 64px;line-height: .85;margin: 0 0 10px;letter-spacing: -0.01em}header h1 span{color: var(--flit)}.status{font-size: 23px;font-weight: 500;line-height: 1.2;margin: 0}.status b{font-weight: 700}.lede{margin: 6px 0 0;color: var(--chalk-2);font-size: 16px;max-width: 64ch}figure{margin: 0;position: relative;display: flex;flex-direction: column;min-height: 0}.fig-head{display: flex;justify-content: space-between;align-items: baseline;flex-wrap: wrap;gap: 4px 14px;border-bottom: 2px solid var(--chalk-3);padding-bottom: 4px;margin-bottom: 10px}.fig-head h2{font-size: 18px;font-weight: 700;margin: 0}.fig-head h2 small{font-size: 15px;font-weight: 500;color: var(--chalk-2);margin-left: 8px}.legend{display: flex;flex-wrap: wrap;gap: 2px 14px;color: var(--chalk-2);font-size: 15px}.legend span{white-space: nowrap}.legend i{display: inline-block;width: 14px;height: 4px;vertical-align: middle;margin-right: 6px}.plot{position: relative;flex: 1;min-height: 90px}.plot canvas{position: absolute;inset: 0;width: 100%;height: 100%}#curve{touch-action: pan-y;cursor: crosshair}button.mini{font-size: 14px;padding: 3px 8px 4px;box-shadow: 2px 2px 0 var(--chalk-3);margin-left: auto}.legend{margin-left: auto}button.mini:not([hidden]) + .legend{margin-left: 0}.labels{position: absolute;inset: 0;pointer-events: none;font-size: 14px;color: rgba(230,236,255,.8)}.labels span{position: absolute;white-space: nowrap;line-height: 1}#birds{display: grid;grid-template-columns: repeat(6,minmax(0,1fr)) 6px repeat(6,minmax(0,1fr));gap: 2px 4px}#birds .team{grid-column: 1 / span 6;font-size: 14px;text-align: left;min-height: 0;border-bottom: 2px solid;padding-bottom: 1px;margin-bottom: 2px;line-height: 1.1}#birds .team0{color: var(--coral)}#birds .team1{color: var(--gold);grid-column: 8 / span 6}#birds button:nth-of-type(7){grid-column-start: 8}#birds .t0{color: var(--coral)}#birds .t1{color: var(--gold)}.status b.c0{color: var(--coral)}.status b.c1{color: var(--gold)}.status small{font-size: 15px;color: var(--chalk-2)}.testrow{grid-column: 1 / -1;display: flex;align-items: center;gap: 8px;margin-top: 6px}.testrow label{margin-right: auto;white-space: nowrap}.testrow input{width: 4ch;background: transparent;border: 2px solid var(--chalk-2);color: var(--chalk);font: 700 15px var(--font);text-align: center;height: 26px;-moz-appearance: textfield}.testrow input::-webkit-inner-spin-button{-webkit-appearance: none}.testrow button.mini{margin-left: 0}#birds button{all: unset;cursor: pointer;padding: 2px 0;border: 2px solid transparent}#birds button:focus-visible{outline: 2px dashed var(--flit)}#birds .sel{border-color: var(--chalk)}#birds button:hover{border-color: var(--chalk-3)}#birds div,#birds button{text-align: center;font-size: 15px;font-weight: 700;color: var(--chalk-3);min-height: 36px;font-variant-numeric: tabular-nums}#birds svg{display: block;margin: 0 auto 4px;width: 32px;height: 20px;shape-rendering: crispEdges}#birds .flying{color: var(--chalk)}#tip{position: absolute;pointer-events: none;background: var(--paper-deep);border: 2px solid var(--chalk-2);padding: 6px 10px;font-size: 15px;display: none;white-space: nowrap;line-height: 1.45;z-index: 1}.bottom{display: grid;grid-template-columns: minmax(0,1fr) 300px;gap: 30px;align-items: end}.bottom .plot{flex: none;height: 136px;min-height: 0}.titleblock{border: 2px solid var(--chalk-2);display: grid;grid-template-columns: 1fr 1fr;margin: 0}.titleblock div{padding: 6px 10px 7px}.titleblock div:nth-child(odd){border-right: 2px solid var(--chalk-3)}.titleblock div:nth-child(-n+2){border-bottom: 2px solid var(--chalk-3)}.titleblock dt{font-size: 14px;color: rgba(230,236,255,.8)}.titleblock dd{margin: 1px 0 0;font-size: 22px;font-weight: 700;font-variant-numeric: tabular-nums}#net{position: fixed;top: 22px;left: 50%;transform: translateX(-50%);background: var(--paper-deep);border: 2px solid var(--chalk-2);color: var(--chalk);padding: 6px 14px;font-size: 14px;display: none;z-index: 2}@media (max-height: 760px) and (min-width: 901px){:root{--pad: 18px}header h1{font-size: 50px;margin-bottom: 6px}.status{font-size: 20px}main{gap: 13px}.bottom .plot{height: 112px}.titleblock dd{font-size: 19px}}@media (max-width: 900px){body{padding: 8px}.sheet{height: auto;grid-template-columns: minmax(0,1fr);padding: 18px 14px;gap: 28px}#window{height: auto;width: min(100%,calc(64vh * 288 / 512));margin: 0 auto}.controls{width: min(100%,440px);margin: 0 auto}main{grid-template-rows: none}header h1{font-size: 56px}.plot{min-height: 220px}.bottom{grid-template-columns: minmax(0,1fr)}.bottom .plot{height: 150px}#birds svg{width: 22px;height: 14px}#birds div{font-size: 13px}}</style></head><body><div id="net" role="status"></div><div class="sheet"><section class="plate" aria-label="Live flight"><div id="window"><canvas id="game" width="288" height="512" role="img" aria-label="Twelve pixel birds flying between pillars"></canvas></div><div class="controls"><label for="speedIn">Speed</label><input type="range" id="speedIn" min="0" max="1000" step="1" value="100" aria-label="Speed, from 0.1 to 1 billion times"><div class="speedbox" id="speedBox"><input id="speedNum" type="text" inputmode="decimal" value="1" aria-label="Exact speed, 0.1 to 1G (k, M and G work)"><span>×</span></div><div class="ticks" aria-hidden="true"><span></span><span>1</span><span></span><span></span><span>1k</span><span></span><span></span><span>1M</span><span></span><span></span><span>1G</span></div><div class="testrow"><label for="testN">No-limit test</label><input id="testN" type="number" min="1" max="99" value="1" aria-label="How many test runs"><button id="testGo" class="mini" type="button">Fly</button><button id="testStop" class="mini" type="button" hidden>Stop</button></div><div class="foot"><small id="shared">Speed, tests and start over are shared.</small><button id="reset" type="button">Start over</button></div></div></section><main><header><h1>flit<span>.</span></h1><p class="status" id="status">Waking up…</p><p class="lede" id="lede">Two teams of six learn to fly by trial and error. Coral is rewarded for flying through the middle of each gap, gold only for distance. Each leader is its team's best guess; the pale birds are variations.</p></header><figure><div class="fig-head"><h2>This generation <small>click a bird to watch it alone</small></h2><button id="showAll" class="mini" type="button" hidden>Show all 12</button></div><div id="birds"></div></figure><figure><div class="fig-head"><h2>Learning curve <small>gaps per flight · scroll to zoom</small></h2><button id="zoomAll" class="mini" type="button" hidden>Show all</button><div class="legend"><span><i style="background:var(--coral)"></i>coral</span><span><i style="background:var(--gold)"></i>gold</span><span><i style="background:rgba(230,236,255,.42)"></i>pale: best</span><span><i style="background:repeating-linear-gradient(90deg,var(--chalk) 0 4px,transparent 4px 8px)"></i>course</span><span><i style="width:8px;height:8px;background:var(--chalk)"></i>no-limit test</span></div></div><div class="plot" id="curvePlot"><canvas id="curve"></canvas><div class="labels" id="curveLabels"></div></div><div id="tip"></div></figure><div class="bottom"><figure><div class="fig-head"><h2>Brain <small id="brainWho">of the coral leader</small></h2></div><div class="plot" id="brainPlot"><canvas id="brain"></canvas><div class="labels" id="brainLabels"></div></div></figure><dl class="titleblock"><div><dt>Generation</dt><dd id="tGen">–</dd></div><div><dt>Best flight ever</dt><dd id="tRec">–</dd></div><div><dt>Flights so far</dt><dd id="tAtt">–</dd></div><div><dt>Time in the air</dt><dd id="tTime">–</dd></div></dl></div></main></div><script>(function (root) {
+function make() {
 const W = 288, H = 512, GROUND = 464, BIRD_X = 70, BIRD_R = 7;
 const GRAV = 0.25, FLAP = -5.5, VMAX = 9;
 const PIPE_W = 52, SPACING = 172, SPEED = 3;
-const GAP = 120, MAX_STEP = 70, MAX_FRAMES = 2000000;
-const NI = 3, NH = 6, NW = NI * NH + NH + NH + 1, POP = 12, ELITE = 3, LR = 0.1, STD0 = 0.5, STD_FLOOR = 0.05, STUCK = 60;
+const GAP = 120, MAX_STEP = 70, MAX_FRAMES = 2000000, TEST_FRAMES = 20000000;
+const NI = 3, NH = 6, NW = NI * NH + NH + NH + 1, TEAM = 6, TEAMS = 2, POP = TEAM * TEAMS, ELITE = 2, LR = 0.1;
+const STD0 = 0.5, STD_FLOOR = 0.05, STUCK = 60, CENTRE = 3;
 function rng32(seed) {  // mulberry32
 let a = seed >>> 0;
 return () => {
@@ -31,186 +33,259 @@ for (const p of this.pipes) p[0] -= SPEED;
 if (this.pipes[0][0] + PIPE_W < -10) { this.pipes.shift(); this.add(this.pipes[this.pipes.length - 1][0] + SPACING); }
 }
 }
-function think(w, x, act) {
-let o = w[NI * NH + NH * 2];
+function think(w, x0, x1, x2, act) {
+let o = w[30];
 for (let j = 0; j < NH; j++) {
-let s = w[NI * NH + j];
-for (let i = 0; i < NI; i++) s += w[j * NI + i] * x[i];
-const h = s / (1 + Math.abs(s));
+const s = w[18 + j] + w[3 * j] * x0 + w[3 * j + 1] * x1 + w[3 * j + 2] * x2, h = s / (1 + Math.abs(s));
 if (act) act[j] = h;
-o += w[NI * NH + NH + j] * h;
+o += w[24 + j] * h;
 }
 return o;
 }
-function nextPipes(pipes) {
-for (let k = 0; k < pipes.length; k++) if (pipes[k][0] + PIPE_W > BIRD_X - BIRD_R) return [pipes[k], pipes[k + 1] || pipes[k]];
-const l = pipes[pipes.length - 1]; return [l, l];
+function nextPipe(pipes) {
+for (const p of pipes) if (p[0] + PIPE_W > BIRD_X - BIRD_R) return p;
+return pipes[pipes.length - 1];
 }
 class Gen {
-constructor(brains, seed, goal) {
+constructor(brains, seed, goal, cap) {
 const n = brains.length;
-this.brains = brains; this.n = n; this.course = new Course(seed); this.frame = 0; this.left = n; this.goal = goal; this.gaps = 0;
-this.birds = brains.map(() => ({ y: H * 0.4, v: 0, alive: true, score: 0, death: 0, miss: 0, lastFlap: -99 }));
+this.brains = brains; this.n = n; this.course = new Course(seed); this.frame = 0; this.left = n;
+this.goal = goal == null ? Infinity : goal; this.cap = cap || MAX_FRAMES; this.gaps = 0;
+this.birds = brains.map(() => ({ y: H * 0.4, v: 0, alive: true, score: 0, death: 0, miss: 0, off: 0, lastFlap: -99 }));
 this.watch = 0;  // which bird's inputs, hidden layer and output to keep (display only)
 this.x0 = [0, 0, 0]; this.h0 = [0, 0, 0, 0, 0, 0]; this.o0 = 0;
 }
-get done() { return this.left === 0 || this.frame >= MAX_FRAMES || this.gaps >= this.goal; }
+get done() { return this.left === 0 || this.frame >= this.cap || this.gaps >= this.goal; }
 step() {
-const [p] = nextPipes(this.course.pipes);
+const pipes = this.course.pipes, p = nextPipe(pipes), pc = p[1], x1 = (p[0] - BIRD_X) / 200;
 for (let b = 0; b < this.n; b++) {
 const B = this.birds[b];
 if (!B.alive) continue;
-const x = [(p[1] - B.y) / 200, (p[0] - BIRD_X) / 200, B.v / 8];
-const o = b === this.watch ? think(this.brains[b], x, this.h0) : think(this.brains[b], x);
-if (b === this.watch) { this.x0 = x; this.o0 = o; }
+const x0 = (pc - B.y) / 200, x2 = B.v / 8;
+let o;
+if (b === this.watch) { o = think(this.brains[b], x0, x1, x2, this.h0); this.x0[0] = x0; this.x0[1] = x1; this.x0[2] = x2; this.o0 = o; }
+else o = think(this.brains[b], x0, x1, x2);
 if (o > 0) { B.v = FLAP; B.lastFlap = this.frame; }
-B.v = Math.min(B.v + GRAV, VMAX);
+B.v = B.v + GRAV; if (B.v > VMAX) B.v = VMAX;
 B.y += B.v;
+B.off += Math.abs(pc - B.y);
 }
-const passed = this.course.pipes.filter(pp => pp[0] + PIPE_W >= BIRD_X);
+for (const pp of pipes) { const e = pp[0] + PIPE_W; if (BIRD_X <= e && e < BIRD_X + SPEED) this.gaps++; }
 this.course.step();
 this.frame++;
-for (const pp of passed) if (pp[0] + PIPE_W < BIRD_X) { this.gaps++; for (const B of this.birds) if (B.alive) B.score++; }
-const [np] = nextPipes(this.course.pipes);
+const np = nextPipe(pipes), half = np[2] / 2 - BIRD_R;
 const inPipe = np[0] - BIRD_R < BIRD_X && BIRD_X < np[0] + PIPE_W + BIRD_R;
 for (const B of this.birds) {
-if (B.alive && (B.y > GROUND - BIRD_R || B.y < BIRD_R || (inPipe && Math.abs(B.y - np[1]) > np[2] / 2 - BIRD_R))) {
-B.alive = false; B.death = this.frame; B.miss = Math.abs(B.y - np[1]); this.left--;
-}
+if (!B.alive) continue;
+if (B.y > GROUND - BIRD_R || B.y < BIRD_R || (inPipe && Math.abs(B.y - np[1]) > half)) {
+B.alive = false; B.death = this.frame; B.miss = Math.abs(B.y - np[1]); B.score = this.gaps; this.left--;
+} else B.score = this.gaps;
 }
 }
 results() {
-return this.birds.map(B => { const d = B.alive ? this.frame : B.death; return [d, B.score, d * SPEED / SPACING - B.miss / H]; });
+return this.birds.map(B => {
+const d = B.alive ? this.frame : B.death, far = d * SPEED / SPACING - B.miss / H;
+return [d, B.score, far, far - CENTRE * (B.off / d) / GAP];
+});
 }
 }
 function gauss() { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
+const seed32 = () => (Math.random() * 4294967296) >>> 0;
 class Learner {
 constructor() {
-this.mean = Array.from({ length: NW }, () => gauss() * 0.3); this.std = Array(NW).fill(STD0);
-this.gen = 1; this.history = []; this.record = 0; this.frames = 0; this.stuck = 0;
+this.teams = Array.from({ length: TEAMS }, () => ({ mean: Array.from({ length: NW }, () => gauss() * 0.3), std: Array(NW).fill(STD0), stuck: 0 }));
+this.gen = 1;
 }
-sample() {
-const cands = [this.mean.slice()];
-for (let k = 1; k < POP; k++) cands.push(this.mean.map((m, i) => m + gauss() * this.std[i]));
-return [this.gen++, cands, (Math.random() * 4294967296) >>> 0];
+cands() {
+const out = [];
+for (const t of this.teams) { out.push(t.mean.slice()); for (let k = 1; k < TEAM; k++) out.push(t.mean.map((m, i) => m + gauss() * t.std[i])); }
+return out;
 }
+sample() { return [this.gen++, this.cands(), seed32()]; }
+sampleTest() { return [this.gen, this.cands(), seed32()]; }
 update(cands, res) {
-this.stuck = Math.max(...res.map(r => r[1])) === 0 ? this.stuck + 1 : 0;
-if (this.stuck >= STUCK) { this.std = Array(NW).fill(STD0); this.stuck = 0; return; }  // dead end: explore widely again
-const order = [...Array(POP).keys()].sort((a, b) => res[b][2] - res[a][2]), el = order.slice(0, ELITE).map(b => cands[b]);
+this.teams.forEach((t, k) => {
+const idx = Array.from({ length: TEAM }, (_, i) => k * TEAM + i), fit = k === 0 ? 3 : 2;
+t.stuck = Math.max(...idx.map(b => res[b][1])) === 0 ? t.stuck + 1 : 0;
+if (t.stuck >= STUCK) { t.std = Array(NW).fill(STD0); t.stuck = 0; return; }  // dead end: explore widely again
+const el = idx.sort((a, b) => res[b][fit] - res[a][fit]).slice(0, ELITE).map(b => cands[b]);
 for (let i = 0; i < NW; i++) {
 const em = el.reduce((s, e) => s + e[i], 0) / ELITE;
 const es = Math.sqrt(el.reduce((s, e) => s + (e[i] - em) ** 2, 0) / ELITE);
-this.mean[i] += LR * (em - this.mean[i]); this.std[i] += LR * (es + STD_FLOOR - this.std[i]);
+t.mean[i] += LR * (em - t.mean[i]); t.std[i] += LR * (es + STD_FLOOR - t.std[i]);
+}
+});
 }
 }
-publish(g, res) {
+const r2 = v => Math.round(v * 100) / 100;
+function row(g, res) {
+const c = res.slice(0, TEAM).map(r => r[1]), d = res.slice(TEAM).map(r => r[1]), sum = a => a.reduce((s, v) => s + v, 0);
+return [g, r2(sum(c) / TEAM), Math.max(...c), c[0], r2(sum(d) / TEAM), Math.max(...d), d[0]];
+}
+function testRow(g, res) {
 const sc = res.map(r => r[1]);
-this.history.push([g, Math.round(sc.reduce((a, b) => a + b, 0) / POP * 100) / 100, Math.max(...sc), sc[0]]);
-this.record = Math.max(this.record, ...sc); this.frames += Math.max(...res.map(r => r[0]));
+return [g, sc[0], sc[TEAM], Math.max(...sc.slice(0, TEAM)), Math.max(...sc.slice(TEAM))];
 }
+return { W, H, GROUND, BIRD_X, BIRD_R, PIPE_W, SPACING, SPEED, GAP, NI, NH, NW, TEAM, POP, MAX_FRAMES, TEST_FRAMES,
+goal, rng32, Course, think, nextPipe, Gen, Learner, row, testRow };
 }
-const api = { W, H, GROUND, BIRD_X, BIRD_R, PIPE_W, SPACING, SPEED, NI, NH, NW, POP, GAP, goal, rng32, Course, think, nextPipes, Gen, Learner };
+const api = make();
+api.source = '(' + make.toString() + ')()';  // lets the page start a worker with the same code
 if (typeof module !== 'undefined') module.exports = api; else root.FlitSim = api;
 })(this);
 const F = FlitSim, $ = id => document.getElementById(id);
-const { W, H, GROUND, BIRD_X, PIPE_W, SPEED, POP } = F;
-const TAIL = 45, FPS = 60;
-const C = { paper: '#0b1f8a', chalk: '#e6ecff', chalk2: 'rgba(230,236,255,.74)', chalk3: 'rgba(230,236,255,.28)', flit: '#ff6700', best: '#2aa6d8' };
+const { W, H, GROUND, BIRD_X, PIPE_W, SPEED, POP, TEAM } = F;
+const TAIL = 45, FPS = 60, MAX_SPEED = 1e9;
+const C = { paper: '#0b1f8a', chalk: '#e6ecff', chalk2: 'rgba(230,236,255,.74)', chalk3: 'rgba(230,236,255,.28)',
+coral: '#ff7a6b', gold: '#ffd34d', coralDim: 'rgba(255,122,107,.42)', goldDim: 'rgba(255,211,77,.42)', cool: '#2aa6d8' };
+const TEAMC = [C.coral, C.gold];
+const team = i => i < TEAM ? 0 : 1, isLead = i => i % TEAM === 0;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-let history = [], record = 0, totalFrames = 0, speed = 1, mode = null;
-let G = null, cur = null;           // the generation being replayed, and its info {gen, len, base, baseTime}
-let prevY = null;                   // bird heights one frame back, for smooth in-between drawing
-let focus = null;                   // watch only this bird (index), or null for all 12
+let history = [], tests = [], record = 0, totalFrames = 0, speed = 1, mode = null, pending = 0;
+let G = null, cur = null;            // the generation being replayed, and {id, gen, len, test, res, base, baseTime}
+const prevY = new Float64Array(POP); // bird heights one frame back, for smooth in-between drawing
+let focus = null;                    // watch only this bird (index), or null for all 12
+let behind = 0;                      // frames the replay is behind where it should be
 function startGen(p, at, now) {
-cur = { gen: p.gen, len: p.len, base: at || 0, baseTime: now };
-G = new F.Gen(p.brains, p.seed, F.goal(p.gen)); G.watch = focus ?? 0;
-prevY = G.birds.map(b => b.y);
-const to = Math.min(at || 0, p.len);
-while (G.frame < to - 1 && !G.done) G.step();
-prevY = G.birds.map(b => b.y);
-if (G.frame < to && !G.done) G.step();
+cur = { id: p.id, gen: p.gen, len: p.len, test: !!p.test, res: p.res, base: at || 0, baseTime: now };
+G = new F.Gen(p.brains, p.seed, p.goal, p.cap); G.watch = focus ?? 0;
+savePrev();                         // catching up to `at` happens in advance(), a slice per screen refresh
 }
+function savePrev() { for (let i = 0; i < POP; i++) prevY[i] = G.birds[i].y; }
 function target(now) { return cur ? Math.min(cur.base + (now - cur.baseTime) / 1000 * FPS * speed, cur.len + TAIL) : 0; }
-let es = null, helloAt = 0;
+function rebase(at, now) { if (cur) { cur.base = at; cur.baseTime = now; } }
+let es = null;
 function connect() {
 es = new EventSource('stream');
 es.onmessage = e => {
 const m = JSON.parse(e.data), now = performance.now();
 if (m.hello) {
-mode = 'live'; helloAt = now;
-history = m.history; record = m.record; totalFrames = m.frames; setSpeedUI(m.speed); speed = m.speed;
+mode = 'live';
+history = m.history; tests = m.tests; pending = m.pending; record = m.record; totalFrames = m.frames; speed = m.speed; setSpeedUI(speed);
 if (m.cur) startGen(m.cur, m.cur.at, now); else { G = null; cur = null; }
 drawCurve(); netMsg('');
-} else if (m.brains) { startGen(m, m.at, now); }
-else if (m.hist) { history.push(...m.hist); record = m.record; totalFrames = m.frames; drawCurve(); }
-else if (m.speed !== undefined) {
-if (cur && m.gen === cur.gen) { cur.base = m.at; cur.baseTime = now; }
-speed = m.speed; if (!draggingSpeed) setSpeedUI(m.speed);
-}
+} else if (m.brains) startGen(m, m.at, now);
+else if (m.hist) {
+history.push(...m.hist); tests.push(...m.tests); pending = m.pending; record = m.record; totalFrames = m.frames; curveDirty = true;
+} else if (m.speed !== undefined) {
+if (cur && m.id === cur.id) rebase(m.at, now);
+speed = m.speed; if (!draggingSpeed) setSpeedUI(speed);
+} else if (m.pending !== undefined) pending = m.pending;
 };
 es.onerror = () => { if (mode === 'live') netMsg('Lost the connection to the Mac mini. Reconnecting…'); };
 }
 function netMsg(t) { $('net').textContent = t; $('net').style.display = t ? 'block' : 'none'; }
-let LL = null, localNext = null;
+const WORKER = 'const F = ' + F.source + ';\n' + `
+let L = new F.Learner(), tests = 0, epoch = 0, want = 0, busy = false;
+onmessage = e => {
+const m = e.data;
+if (m.load) { L.teams = m.load.teams; L.gen = m.load.gen; }
+if (m.reset) { L = new F.Learner(); epoch = m.reset; want = 0; tests = 0; }
+if (m.tests !== undefined) tests = m.tests;
+if (m.want) want += m.want;
+if (!busy) { busy = true; setTimeout(work, 0); }
+};
+function work() {
+if (want <= 0) { busy = false; return; }
+want--;
+const test = tests > 0; if (test) tests--;
+const [gen, brains, seed] = test ? L.sampleTest() : L.sample();
+const goal = test ? null : F.goal(gen), cap = test ? F.TEST_FRAMES : F.MAX_FRAMES;
+const sim = new F.Gen(brains, seed, goal, cap);
+while (!sim.done) sim.step();
+const res = sim.results();
+if (!test) L.update(brains, res);
+postMessage({ epoch, gen, seed, brains, goal, cap, test, res, len: Math.max(...res.map(r => r[0])), tests, state: { teams: L.teams, gen: L.gen } });
+setTimeout(work, 0);
+}`;
+let worker = null, ready = [], wEpoch = 0, lstate = null, wTests = 0, playId = 0;
 function startLocal() {
 mode = 'local'; if (es) es.close(); netMsg('');
 $('shared').textContent = 'Everything runs in this browser and is saved here.';
-LL = new F.Learner();
-try { const s = JSON.parse(localStorage.getItem('flit')); if (s && s.v === 4) Object.assign(LL, s); speed = s?.speed || 1; } catch {}
-history = LL.history; record = LL.record; totalFrames = LL.frames; setSpeedUI(speed);
-drawCurve(); localGen(performance.now());
-setInterval(() => localStorage.setItem('flit', JSON.stringify({ v: 4, mean: LL.mean, std: LL.std, stuck: LL.stuck, gen: LL.gen, history: LL.history, record: LL.record, frames: LL.frames, speed })), 5000);
+try {
+const s = JSON.parse(localStorage.getItem('flit'));
+if (s && s.v === 5) { history = s.history; tests = s.tests; record = s.record; totalFrames = s.frames; lstate = { teams: s.teams, gen: s.gen }; speed = s.speed || 1; }
+} catch {}
+setSpeedUI(speed); drawCurve();
+worker = new Worker(URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' })));
+worker.onmessage = e => { const m = e.data; if (m.epoch !== wEpoch) return; lstate = m.state; wTests = m.tests; ready.push(m); };
+worker.postMessage({ load: lstate, want: 2 });
+setInterval(saveLocal, 5000);
+addEventListener('pagehide', saveLocal);
 }
-function computeLocal() {
-const [g, cands, seed] = LL.sample(), sim = new F.Gen(cands, seed, F.goal(g));
-while (!sim.done) sim.step();
-const res = sim.results(); LL.update(cands, res);
-return { gen: g, seed, brains: cands, len: Math.max(...res.map(r => r[0])), res };
+function saveLocal() {
+if (!lstate) return;
+try { localStorage.setItem('flit', JSON.stringify({ v: 5, teams: lstate.teams, gen: lstate.gen, history, tests, record, frames: totalFrames, speed })); } catch {}
 }
-function localGen(now) { localNext = computeLocal(); startGen(localNext, 0, now); }
+function finishLocal(c) {
+if (c.test) tests.push(F.testRow(c.gen, c.res)); else history.push(F.row(c.gen, c.res));
+for (const r of c.res) record = Math.max(record, r[1]);
+totalFrames += c.len; curveDirty = true;
+}
+function nextLocal(now, over) {
+const n = ready.shift(); n.id = ++playId; worker.postMessage({ want: 1 });
+startGen(n, 0, now); cur.base = over;  // carry the leftover time into the next generation
+}
 function localTick(now) {
-let t0 = performance.now(), changed = false;
-while (cur && target(now) >= cur.len + TAIL && performance.now() - t0 < 25) {
-changed = true;
+if (!cur && ready.length) nextLocal(now, 0);
+while (cur && target(now) >= cur.len + TAIL && ready.length) {
 const over = target(now) - (cur.len + TAIL);
-LL.publish(localNext.gen, localNext.res); history = LL.history; record = LL.record; totalFrames = LL.frames;
-localNext = computeLocal();
-startGen(localNext, 0, now); cur.base = over;  // carry the leftover time into the next generation
+finishLocal(cur);
+nextLocal(now, over);
 }
-if (changed) drawCurve();
+pending = wTests + ready.filter(r => r.test).length;
 }
-const S_MIN = -1, S_MAX = 6;  // log10 range of the slider
+const S_MIN = -1, S_MAX = 9, S_STEPS = 1000;  // log10 range of the slider
 let draggingSpeed = false;
-function fmtSpeed(v) { return v >= 1e6 ? '1M' : v >= 1e4 ? +(v / 1e3).toPrecision(3) + 'k' : v >= 100 ? Math.round(v) + '' : +v.toPrecision(3) + ''; }
-function parseSpeed(t) { const m = String(t).trim().replace(',', '.').match(/^([\d.]+)\s*([km]?)$/i); return m ? +m[1] * ({ k: 1e3, m: 1e6 }[m[2].toLowerCase()] || 1) : NaN; }
+function fmtSpeed(v) {
+const u = (d, s) => +(v / d).toPrecision(3) + s;
+return v >= 1e9 ? u(1e9, 'G') : v >= 1e6 ? u(1e6, 'M') : v >= 1e4 ? u(1e3, 'k') : v >= 100 ? Math.round(v) + '' : +v.toPrecision(3) + '';
+}
+function parseSpeed(t) {
+const m = String(t).trim().replace(',', '.').match(/^([\d.]+)\s*([kmgb]?)$/i);
+return m ? +m[1] * ({ k: 1e3, m: 1e6, g: 1e9, b: 1e9 }[m[2].toLowerCase()] || 1) : NaN;
+}
 function setSpeedUI(v) {
-$('speedIn').value = Math.round((Math.log10(v) - S_MIN) / (S_MAX - S_MIN) * 700);
+$('speedIn').value = Math.round((Math.log10(v) - S_MIN) / (S_MAX - S_MIN) * S_STEPS);
 if (document.activeElement !== $('speedNum')) $('speedNum').value = fmtSpeed(v);
 $('speedBox').classList.toggle('fast', v !== 1);
 }
 function applySpeed(v) {
-v = clamp(v, 0.1, 1e6); if (!isFinite(v)) return;
+if (!isFinite(v)) return;
+v = clamp(v, 0.1, MAX_SPEED);
 const now = performance.now();
-if (cur) { cur.base = target(now); cur.baseTime = now; }
+rebase(target(now), now);
 speed = v; setSpeedUI(v);
 if (mode === 'live') fetch('speed/' + v, { method: 'POST' });
 }
 $('speedIn').addEventListener('input', e => {
 draggingSpeed = true;
-const raw = 10 ** (S_MIN + e.target.value / 700 * (S_MAX - S_MIN));
+const raw = 10 ** (S_MIN + e.target.value / S_STEPS * (S_MAX - S_MIN));
 const v = raw < 1 ? Math.round(raw * 10) / 10 : raw < 100 ? Math.round(raw) : +raw.toPrecision(2);
 $('speedNum').value = fmtSpeed(v); $('speedBox').classList.toggle('fast', v !== 1);
 });
 $('speedIn').addEventListener('change', () => { applySpeed(parseSpeed($('speedNum').value)); setTimeout(() => draggingSpeed = false, 500); });
 $('speedNum').addEventListener('change', e => { const v = parseSpeed(e.target.value); if (isFinite(v)) applySpeed(v); else e.target.value = fmtSpeed(speed); });
 $('speedNum').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+function setTests(n) {
+if (mode === 'live') { fetch('test/' + n, { method: 'POST' }); pending = n; return; }
+wTests = n; worker.postMessage({ tests: n });
+if (!n) {  // stop: drop queued test runs and end one that is playing
+ready = ready.filter(r => !r.test);
+if (cur && cur.test) { const now = performance.now(); rebase(cur.len + TAIL, now); }
+}
+}
+$('testGo').addEventListener('click', () => setTests(clamp(Math.round(+$('testN').value) || 1, 1, 99)));
+$('testStop').addEventListener('click', () => setTests(0));
 $('reset').addEventListener('click', () => {
 const n = history.length;
 const where = mode === 'live' ? 'for everyone watching. (A copy is kept on the Mac mini.)' : 'saved in this browser.';
 if (!confirm(`Start over with blank brains?\n\nThis erases ${n} generation${n === 1 ? '' : 's'} of learning ${where}`)) return;
-if (mode === 'live') fetch('reset', { method: 'POST' });
-else { localStorage.removeItem('flit'); LL = new F.Learner(); history = LL.history; record = 0; totalFrames = 0; drawCurve(); localGen(performance.now()); }
+if (mode === 'live') return fetch('reset', { method: 'POST' });
+localStorage.removeItem('flit');
+wEpoch++; ready = []; cur = null; G = null; lstate = null; wTests = 0;
+history = []; tests = []; record = 0; totalFrames = 0; drawCurve();
+worker.postMessage({ reset: wEpoch, want: 2 });
 });
 const BODY = [
 '..........oooo....',
@@ -231,11 +306,13 @@ mid:  [[5, 4, 'dddddddd'], [6, 5, 'dddddd'], [7, 7, 'ddd']],
 down: [[5, 5, 'dddddd'], [6, 5, 'ddddd'], [7, 6, 'dddd'], [8, 6, 'ddd'], [9, 7, 'dd'], [10, 7, 'd']],
 };
 const PAL = {
-champ: { o: '#ff6700', l: '#ffb27a', t: '#c94f00', d: '#c94f00', w: '#e6ecff', k: '#0b1f8a', b: '#ffcf4a', f: '#ffcf4a' },
-ghost: { o: '#aebdff', l: '#dfe6ff', t: '#7d91e8', d: '#7d91e8', w: '#ffffff', k: '#0b1f8a', b: '#e6ecff', f: '#e6ecff' },
-dead:  { o: '#6f80d6', l: '#8e9de3', t: '#5466c4', d: '#5466c4', w: '#c9d2ff', k: '#0b1f8a', b: '#8e9de3', f: '#8e9de3' },
+coral:  { o: '#ff7a6b', l: '#ffc4bb', t: '#d4544a', d: '#d4544a', w: '#e6ecff', k: '#0b1f8a', b: '#ffd34d', f: '#ffd34d' },
+gold:   { o: '#ffd34d', l: '#fff1bf', t: '#d19e1c', d: '#d19e1c', w: '#ffffff', k: '#0b1f8a', b: '#ff9548', f: '#ff9548' },
+coral2: { o: '#f2b3ab', l: '#fbe0dc', t: '#cf8f87', d: '#cf8f87', w: '#ffffff', k: '#0b1f8a', b: '#fbe0dc', f: '#fbe0dc' },
+gold2:  { o: '#eedc9c', l: '#faf2d2', t: '#c9b46c', d: '#c9b46c', w: '#ffffff', k: '#0b1f8a', b: '#faf2d2', f: '#faf2d2' },
+dead:   { o: '#6f80d6', l: '#8e9de3', t: '#5466c4', d: '#5466c4', w: '#c9d2ff', k: '#0b1f8a', b: '#8e9de3', f: '#8e9de3' },
 };
-const SPR_W = 18, SPR_H = 14, SPR_TOP = 1;   // 18 x 14, one spare row on top
+const SPR_W = 18, SPR_H = 14, SPR_TOP = 1;
 const sprites = {};
 for (const pal in PAL) for (const wing in WINGS) {
 const c = document.createElement('canvas'); c.width = SPR_W; c.height = SPR_H; const x = c.getContext('2d');
@@ -244,6 +321,7 @@ BODY.forEach((row, r) => [...row].forEach((ch, col) => ch !== '.' && put(r, col,
 for (const [r, c0, s] of WINGS[wing]) [...s].forEach((ch, i) => put(r, c0 + i, ch));
 sprites[pal + wing] = c;
 }
+const palOf = i => (team(i) ? 'gold' : 'coral') + (isLead(i) ? '' : '2');
 function wingFrame(B, frame) {
 const k = frame - B.lastFlap;               // a flap: wings up, a fast downstroke, then back to gliding
 if (k <= 1) return 'up'; if (k <= 3) return 'mid'; if (k <= 8) return 'down'; if (k <= 12) return 'mid';
@@ -256,24 +334,24 @@ BODY.forEach((row, i) => [...row].forEach((ch, col) => ch !== '.' && add(i, col,
 for (const [row, c0, s] of WINGS[wing]) [...s].forEach((ch, i) => add(row, c0 + i, ch));
 return `<svg viewBox="0 1 18 12" aria-hidden="true">${r}</svg>`;
 }
-const ICON = { champ: spriteSVG('champ', 'mid'), ghost: spriteSVG('ghost', 'mid'), dead: spriteSVG('dead', 'down') };
+const ICON = Object.fromEntries(Object.keys(PAL).map(p => [p, spriteSVG(p, p === 'dead' ? 'down' : 'mid')]));
 const DIG = ['111101101101111', '010110010010111', '111001111100111', '111001111001111', '101101111001001', '111100111001111', '111100111101111', '111001010010010', '111101111101111', '111101111001111'];
 function digits(x, s, cx, y, scale, fill, edge) {
 const str = String(s), w = str.length * 4 * scale - scale; let x0 = Math.round(cx - w / 2);
 for (const pass of [edge, fill]) {
-[...str].forEach((d, i) => {
-const m = DIG[+d];
-for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) if (m[r * 3 + c] === '1') {
 x.fillStyle = pass;
+for (let i = 0; i < str.length; i++) {
+const m = DIG[+str[i]];
+for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) if (m[r * 3 + c] === '1') {
 const px = x0 + (i * 4 + c) * scale, py = y + r * scale;
 if (pass === edge) x.fillRect(px - scale, py - scale, scale * 3, scale * 3); else x.fillRect(px, py, scale, scale);
 }
-});
 }
 }
-const g = $('game').getContext('2d'); g.imageSmoothingEnabled = false;
+}
+const g = $('game').getContext('2d', { alpha: false }); g.imageSmoothingEnabled = false;
 const hatchTile = (() => { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.fillStyle = C.chalk3; for (let i = 0; i < 4; i++) x.fillRect(i, 3 - i, 1, 1); return c; })();
-const hatch = g.createPattern(hatchTile, 'repeat');
+const hatch = g.createPattern(hatchTile, 'repeat'), hatchM = new DOMMatrix();
 const gridLayer = (() => {
 const c = document.createElement('canvas'); c.width = W; c.height = GROUND; const x = c.getContext('2d');
 x.fillStyle = C.paper; x.fillRect(0, 0, W, GROUND);
@@ -283,7 +361,7 @@ return c;
 })();
 function hatchRect(x, y, w, h, shift) {
 if (w <= 0 || h <= 0) return;
-hatch.setTransform(new DOMMatrix().translate(shift, 0));
+hatchM.e = shift; hatch.setTransform(hatchM);
 g.fillStyle = hatch; g.fillRect(x, y, w, h);
 }
 function box(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, 1); g.fillRect(x, y + h - 1, w, 1); g.fillRect(x, y, 1, h); g.fillRect(x + w - 1, y, 1, h); }
@@ -295,8 +373,8 @@ for (;;) { if (n++ % 4 < 2) g.fillRect(x0, y0, 1, 1); if (x0 === x1 && y0 === y1
 }
 function drawGame(now) {
 g.drawImage(gridLayer, 0, 0);
-if (!G) { digits(g, 0, W / 2, 40, 5, C.chalk, C.paper); return; }
-const t = target(now), fr = clamp(t - (G.frame - 1), 0, 1);   // fraction of the way from the previous frame to the current one
+if (!G) { g.fillStyle = C.paper; g.fillRect(0, GROUND, W, H - GROUND); g.fillStyle = C.chalk; g.fillRect(0, GROUND, W, 1); digits(g, 0, W / 2, 40, 6, C.chalk, C.paper); return; }
+const t = behind > 1 ? G.frame : target(now), fr = clamp(t - (G.frame - 1), 0, 1);   // fraction of the way from the previous frame to the current one
 const pipeShift = G.done ? 0 : (1 - fr) * SPEED;
 for (const p of G.course.pipes) {
 const x = Math.round(p[0] + pipeShift), top = Math.round(p[1] - p[2] / 2), bot = Math.round(p[1] + p[2] / 2);
@@ -306,91 +384,96 @@ box(x, -1, PIPE_W, top + 1, C.chalk); box(x, bot, PIPE_W, GROUND - bot + 1, C.ch
 g.fillStyle = C.paper; g.fillRect(x - 4, top - 8, PIPE_W + 8, 8); g.fillRect(x - 4, bot, PIPE_W + 8, 8);
 hatchRect(x - 3, top - 7, PIPE_W + 6, 6, x); hatchRect(x - 3, bot + 1, PIPE_W + 6, 6, x);
 box(x - 4, top - 8, PIPE_W + 8, 8, C.chalk); box(x - 4, bot, PIPE_W + 8, 8, C.chalk);
+if (p[3] === G.goal - 1) { const fx = x + PIPE_W + 30; g.fillStyle = C.chalk; for (let y = 0; y < GROUND; y += 8) g.fillRect(fx, y, 2, 4); }  // finish line
 }
-const end = G.course.pipes.find(p => p[3] === G.goal - 1);   // finish line after the last gap
-if (end) { const fx = Math.round(end[0] + pipeShift + PIPE_W + 30); g.fillStyle = C.flit; for (let y = 0; y < GROUND; y += 8) g.fillRect(fx, y, 2, 4); }
 g.fillStyle = C.paper; g.fillRect(0, GROUND, W, H - GROUND);
 hatchRect(0, GROUND + 1, W, H - GROUND - 1, -Math.round(t * SPEED) % 4);
 g.fillStyle = C.chalk; g.fillRect(0, GROUND, W, 1);
-const wi = focus ?? 0, champ = G.birds[wi];
-if (champ.alive) {
+const wi = focus ?? 0, wb = G.birds[wi];
+if (wb.alive) {
 const np = G.course.pipes.find(p => p[0] + pipeShift + PIPE_W / 2 > BIRD_X + 10);
 if (np) {
-const cx = np[0] + pipeShift + PIPE_W / 2, cy = np[1], cyb = lerpY(wi, fr);
-dotted(BIRD_X + 10, cyb, cx - 3, cy, 'rgba(255,103,0,.75)');
-g.fillStyle = C.flit; g.fillRect(Math.round(cx) - 2, Math.round(cy) - 2, 5, 1); g.fillRect(Math.round(cx) - 2, Math.round(cy) + 2, 5, 1);
-g.fillRect(Math.round(cx) - 2, Math.round(cy) - 2, 1, 5); g.fillRect(Math.round(cx) + 2, Math.round(cy) - 2, 1, 5);
+const cx = Math.round(np[0] + pipeShift + PIPE_W / 2), cy = Math.round(np[1]);
+dotted(BIRD_X + 10, lerpY(wi, fr), cx - 3, cy, TEAMC[team(wi)]);
+g.fillStyle = TEAMC[team(wi)]; g.fillRect(cx - 2, cy - 2, 5, 1); g.fillRect(cx - 2, cy + 2, 5, 1); g.fillRect(cx - 2, cy - 2, 1, 5); g.fillRect(cx + 2, cy - 2, 1, 5);
 }
 }
-const order = [...G.birds.keys()].reverse();
-for (const b of order) {
+for (let n = POP - 1; n >= 0; n--) {
+const b = n === 0 ? 0 : n === 1 ? TEAM : n <= TEAM ? n - 1 : n;   // draw order ends with gold leader, then coral leader
 if (focus !== null && b !== focus) continue;
 const B = G.birds[b];
 let y, pal, wing, rot;
-if (B.alive) { y = lerpY(b, fr); pal = b === 0 ? 'champ' : 'ghost'; wing = wingFrame(B, G.frame); rot = B.v < -2 ? -0.39 : B.v > 8 ? 0.79 : B.v > 5 ? 0.39 : 0; }
+if (B.alive) { y = lerpY(b, fr); pal = palOf(b); wing = wingFrame(B, G.frame); rot = B.v < -2 ? -0.39 : B.v > 8 ? 0.79 : B.v > 5 ? 0.39 : 0; }
 else {
 const k = Math.min(t, G.frame + TAIL) - B.death; if (k > TAIL + 30) continue;
-y = Math.min(GROUND - 5, B.y + 0.18 * k * k); pal = b === 0 ? 'champ' : 'dead'; wing = 'down'; rot = Math.min(Math.PI / 2, 0.15 * k + 0.6);
+y = Math.min(GROUND - 5, B.y + 0.18 * k * k); pal = isLead(b) ? palOf(b) : 'dead'; wing = 'down'; rot = Math.min(Math.PI / 2, 0.15 * k + 0.6);
 if (k > TAIL) g.globalAlpha = 1 - (k - TAIL) / 30;
 }
-const step = Math.PI / 8, q = Math.round(rot / step) * step;   // quantised tilt keeps the pixels honest
-g.save(); g.translate(BIRD_X, Math.round(y)); g.rotate(q); g.drawImage(sprites[pal + wing], -9, -7); g.restore();
+const q = Math.round(rot / (Math.PI / 8)) * (Math.PI / 8);   // quantised tilt keeps the pixels honest
+if (q) { g.save(); g.translate(BIRD_X, Math.round(y)); g.rotate(q); g.drawImage(sprites[pal + wing], -9, -7); g.restore(); }
+else g.drawImage(sprites[pal + wing], BIRD_X - 9, Math.round(y) - 7);
 g.globalAlpha = 1;
 }
-const sc = focus !== null ? G.birds[focus].score : G.birds.reduce((m, B) => Math.max(m, B.score), 0);
+const sc = focus !== null ? G.birds[focus].score : G.gaps;
 digits(g, sc, W / 2, 40, 6, C.chalk, C.paper);
 }
-function lerpY(b, fr) { const B = G.birds[b]; return prevY ? prevY[b] + (B.y - prevY[b]) * fr : B.y; }
+function lerpY(b, fr) { const y = G.birds[b].y; return prevY[b] + (y - prevY[b]) * fr; }
 function advance(now) {
 if (!G) return;
-const want = Math.min(Math.ceil(target(now)), cur.len);
-let budget = 40000;   // frames per screen refresh; beyond that the replay simply falls behind
-while (G.frame < want && !G.done && budget-- > 0) {
-if (G.frame === want - 1) prevY = G.birds.map(B => B.y);
+const want = Math.min(Math.ceil(target(now)), cur.len), t0 = performance.now();
+while (G.frame < want && !G.done) {
+if (G.frame === want - 1) savePrev();
 G.step();
+if ((G.frame & 127) === 0 && performance.now() - t0 > 5) break;
 }
+behind = G.done ? 0 : want - G.frame;
 }
 function fmtTime(frames) {
 const s = frames / 60, d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m ${Math.floor(s % 60)}s`;
+return d >= 365 ? `${Math.floor(d / 365)}y ${d % 365}d` : d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m ${Math.floor(s % 60)}s`;
 }
 const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
-const birdName = i => i === 0 ? 'the orange bird' : `variation ${i}`;
-const birdBtns = Array.from({ length: POP }, (_, i) => {
-const el = document.createElement('button'); el.type = 'button'; el.dataset.i = i; $('birds').append(el); return el;
+const birdName = i => (team(i) ? 'gold' : 'coral') + (isLead(i) ? ' leader' : ` ${i % TEAM}`);
+const birdBtns = [];
+['coral · steady', 'gold · high score'].forEach((t, k) => {
+const el = document.createElement('div'); el.className = 'team team' + k; el.textContent = t; $('birds').append(el);
 });
+for (let i = 0; i < POP; i++) {
+const el = document.createElement('button'); el.type = 'button'; el.dataset.i = i; $('birds').append(el); birdBtns.push(el);
+}
 $('birds').addEventListener('click', e => { const el = e.target.closest('button'); if (el) setFocus(focus === +el.dataset.i ? null : +el.dataset.i); });
 $('showAll').addEventListener('click', () => setFocus(null));
 function setFocus(i) {
 focus = i; if (G) G.watch = i ?? 0;
 $('showAll').hidden = i === null;
-$('brainWho').textContent = 'of ' + birdName(i ?? 0);
+$('brainWho').textContent = 'of the ' + birdName(i ?? 0);
 lastPanel = 0;
 }
 function words() {
-const n = history.length;
-$('tGen').textContent = cur ? cur.gen : n + 1;
+$('tGen').textContent = cur ? (cur.test ? 'test' : cur.gen) : history.length + 1;
 $('tRec').textContent = plural(record, 'gap');
-$('tAtt').textContent = (n * POP).toLocaleString();
+$('tAtt').textContent = ((history.length + tests.length) * POP).toLocaleString();
 $('tTime').textContent = fmtTime(totalFrames);
+const tStop = cur && cur.test ? 'Stop test' : pending ? `Cancel ${pending}` : '';
+$('testStop').hidden = !tStop; if ($('testStop').textContent !== tStop && tStop) $('testStop').textContent = tStop;
 if (!G) { $('status').textContent = 'Waiting for the first generation…'; return; }
-const alive = G.birds.filter(B => B.alive).length, sc = G.birds.reduce((m, B) => Math.max(m, B.score), 0);
-const fin = G.gaps >= G.goal, course = `Generation ${cur.gen} (${G.goal} gaps long).`;
+const fin = G.gaps >= G.goal, lead = cur.test ? 'No-limit test.' : `Generation ${cur.gen} (${G.goal} gaps).`;
+const up = k => G.birds.slice(k * TEAM, (k + 1) * TEAM), alive = k => up(k).filter(B => B.alive).length;
+const best = k => Math.max(...up(k).map(B => B.score)), wait = behind > 600 ? ' <small>(catching up…)</small>' : '';
+let s;
 if (focus !== null) {
-const B = G.birds[focus], who = birdName(focus);
-$('status').innerHTML = `${course} Watching ${who}: ` + (fin && B.alive ? `<b>made it to the end</b>.` : B.alive ? `<b>${plural(B.score, 'gap')}</b> in, still flying.` : `crashed after <b>${plural(B.score, 'gap')}</b>.`);
-} else $('status').innerHTML = fin
-? `${course} <b>${alive === POP ? 'All 12' : `${alive} of 12`}</b> made it to the end.`
-: alive
-? `${course} ${alive === POP ? 'All 12 are' : `${alive} of 12 still`} flying` + (sc ? `, <b>${plural(sc, 'gap')}</b> in.` : '.')
-: `${course} Over: the best bird cleared <b>${plural(sc, 'gap')}</b>.`;
+const B = G.birds[focus];
+s = `Watching the ${birdName(focus)}: ` + (fin && B.alive ? `<b>made it to the end</b>.` : B.alive ? `<b>${plural(B.score, 'gap')}</b> in, still flying.` : `crashed after <b>${plural(B.score, 'gap')}</b>.`);
+} else if (fin) s = `Made it to the end: <b class="c0">${alive(0)} coral</b> and <b class="c1">${alive(1)} gold</b>.`;
+else if (G.left) s = `<b class="c0">${alive(0)} coral</b>, <b class="c1">${alive(1)} gold</b> flying` + (G.gaps ? `, <b>${G.gaps.toLocaleString()}</b> in.` : '.');
+else s = `Over: coral reached <b class="c0">${plural(best(0), 'gap')}</b>, gold <b class="c1">${plural(best(1), 'gap')}</b>.`;
+$('status').innerHTML = `${lead} ${s}${wait}`;
 G.birds.forEach((B, i) => {
-const icon = !B.alive ? ICON.dead : i === 0 ? ICON.champ : ICON.ghost, el = birdBtns[i];
-const cls = (i === 0 ? 'champ' : B.alive ? 'flying' : '') + (focus === i ? ' sel' : '');
+const el = birdBtns[i], cls = (isLead(i) ? 'lead t' + team(i) : B.alive ? 'flying' : '') + (focus === i ? ' sel' : '');
 if (el.className !== cls) el.className = cls;
-const html = icon + B.score;
+const html = ICON[B.alive || isLead(i) ? palOf(i) : 'dead'] + B.score.toLocaleString();
 if (el._h !== html) { el.innerHTML = html; el._h = html; }
-el.title = (focus === i ? 'Show all 12 again' : 'Watch only ' + birdName(i));
+el.title = focus === i ? 'Show all 12 again' : 'Watch only the ' + birdName(i);
 el.setAttribute('aria-pressed', focus === i);
 });
 }
@@ -407,7 +490,8 @@ x.fillStyle = col;
 for (;;) { if (!dash || n++ % 3 === 0) x.fillRect(x0, y0, 1, 1); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } }
 }
 const span = (x, y, t, style = '') => `<span style="left:${x * P}px;top:${y * P}px;${style}">${t}</span>`;
-let hover = null, geo = null;
+const fmtN = v => v >= 1e6 ? +(v / 1e6).toFixed(1) + 'M' : v >= 1000 ? +(v / 1000).toFixed(1) + 'k' : v;
+let hover = null, geo = null, curveDirty = false, lastCurve = 0;
 let view = null;
 function range() {
 const n = Math.max(history.length, 10);
@@ -423,56 +507,54 @@ if (span >= n - 1.01) view = null;
 else { a = clamp(a, 0, n - 1 - span); view = { a, b: a + span, live: a + span >= n - 1.5 }; }
 $('zoomAll').hidden = !view; drawCurve();
 }
+const SERIES = [[5, C.goldDim], [2, C.coralDim], [4, C.gold], [1, C.coral]];  // [column, colour]: team best (pale), team average
 function drawCurve() {
 const [x, w, h] = pix($('curve'));
 if (w < 30 || h < 30) return;
-const L = 22, R = 20, T = 4, B = 12, pw = w - L - R, ph = h - T - B;
+const L = 22, R = 6, T = 4, B = 12, pw = w - L - R, ph = h - T - B;
 const [a, b] = range();
 const lo = Math.max(0, Math.ceil(a)), hi = Math.min(history.length - 1, Math.floor(b));
-let maxV = 10; for (let i = lo; i <= hi; i++) maxV = Math.max(maxV, history[i][2]);
-if (!view) maxV = Math.max(maxV, record);
+let maxV = 10; for (let i = lo; i <= hi; i++) maxV = Math.max(maxV, history[i][2], history[i][5]);
+for (const r of tests) if (r[0] - 1 >= a - 0.5 && r[0] - 1 <= b + 0.5) maxV = Math.max(maxV, r[1], r[2]);
 const tstep = [1, 2, 2.5, 5, 10].map(k => k * 10 ** Math.floor(Math.log10(maxV / 4))).find(st => maxV / st <= 5), top = Math.ceil(maxV / tstep) * tstep;
 const X = i => L + Math.round((i - a) / (b - a) * pw), Y = v => T + ph - Math.round(v / top * ph);
 geo = { L, pw, a, b, X };
 let labels = '';
 for (let v = 0; v <= top + 1e-9; v += tstep) {
 pline(x, L, Y(v), L + pw, Y(v), v ? 'rgba(230,236,255,.18)' : C.chalk2, !!v);
-labels += span(0, Y(v), v >= 1000 ? +(v / 1000).toFixed(1) + 'k' : v, `width:${(L - 4) * P}px;text-align:right;transform:translateY(-50%)`);
+labels += span(0, Y(v), fmtN(v), `width:${(L - 4) * P}px;text-align:right;transform:translateY(-50%)`);
 }
 const raw = (b - a) / Math.max(3, Math.floor(pw * P / 120)), mag = 10 ** Math.floor(Math.log10(Math.max(raw, 1)));
 const step = Math.max(1, [1, 2, 5, 10].map(k => k * mag).find(s => s >= raw));
 for (let i = Math.ceil(a / step) * step; i <= b; i += step) labels += span(X(i), T + ph + 3, `gen ${i + 1}`, 'transform:translateX(-50%)');
-if (!history.length) {
-labels += span(L + pw / 2, T + ph / 2, 'The first generation is still flying.', 'transform:translate(-50%,-50%);color:var(--chalk)');
-} else if (hi >= lo) {
+if (!history.length) labels += span(L + pw / 2, T + ph / 2, 'The first generation is still flying.', 'transform:translate(-50%,-50%);color:var(--chalk)');
+if (hi >= lo) {
 const cnt = hi - lo + 1, cols = Math.min(cnt, pw);
-const pts = k => {
-const out = [];
+pline(x, X(lo), Y(F.goal(lo + 1)), X(hi), Y(F.goal(hi + 1)), C.chalk, true);   // how long each generation's course was
+for (const [k, col] of SERIES) {
+let px = 0, py = 0;
 for (let c = 0; c < cols; c++) {
 const s0 = lo + Math.floor(c * cnt / cols), s1 = Math.max(s0 + 1, lo + Math.floor((c + 1) * cnt / cols));
 let s = 0; for (let i = s0; i < s1; i++) s += history[i][k];
-out.push([X((s0 + s1 - 1) / 2), Y(s / (s1 - s0))]);
+const qx = X((s0 + s1 - 1) / 2), qy = Y(s / (s1 - s0));
+if (c) pline(x, px, py, qx, qy, col); else { x.fillStyle = col; x.fillRect(qx, qy, 1, 1); }
+if (cnt <= pw / 6) { x.fillStyle = col; x.fillRect(qx - 1, qy - 1, 3, 3); }   // zoomed in far: mark each generation
+px = qx; py = qy;
 }
-return out;
-};
-pline(x, X(lo), Y(F.goal(lo + 1)), X(hi), Y(F.goal(hi + 1)), C.chalk, true);   // how long each generation's course was
-for (const [k, col] of [[2, C.best], [1, C.flit]]) {
-const p = pts(k);
-for (let i = 1; i < p.length; i++) pline(x, p[i - 1][0], p[i - 1][1], p[i][0], p[i][1], col);
-x.fillStyle = col;
-if (p.length === 1) x.fillRect(p[0][0], p[0][1], 1, 1);
-if (cnt <= pw / 6) for (const q of p) x.fillRect(q[0] - 1, q[1] - 1, 3, 3);   // zoomed in far: mark each generation
-}
-if (hi === history.length - 1) {
-const last = history[hi], lx = X(hi);
-let yb = Y(last[2]), ya = Y(last[1]); if (Math.abs(yb - ya) < 9) { yb = Math.min(yb, ya) - 4; ya = yb + 9; }
-labels += span(lx + 3, yb, 'best', 'transform:translateY(-50%);color:var(--chalk)') + span(lx + 3, ya, 'avg', 'transform:translateY(-50%);color:var(--chalk)');
 }
 if (hover !== null && history[hover] && hover >= lo && hover <= hi) {
 const r = history[hover], hx = X(hover);
 pline(x, hx, T, hx, T + ph, C.chalk2);
-for (const [k, col] of [[2, C.best], [1, C.flit]]) { x.fillStyle = C.paper; x.fillRect(hx - 2, Y(r[k]) - 2, 5, 5); x.fillStyle = col; x.fillRect(hx - 1, Y(r[k]) - 1, 3, 3); }
+for (const [k, col] of [[4, C.gold], [1, C.coral]]) { x.fillStyle = C.paper; x.fillRect(hx - 2, Y(r[k]) - 2, 5, 5); x.fillStyle = col; x.fillRect(hx - 1, Y(r[k]) - 1, 3, 3); }
 }
+}
+for (const r of tests) {
+const i = r[0] - 1; if (i < a - 0.5 || i > b + 0.5) continue;
+const tx = clamp(X(i), L + 3, L + pw - 3);
+r.slice(1, 3).forEach((v, k) => {
+const ty = Y(v);
+x.fillStyle = C.paper; x.fillRect(tx - 3, ty - 3, 7, 7); x.fillStyle = TEAMC[k]; x.fillRect(tx - 2, ty - 2, 5, 5);
+});
 }
 $('curveLabels').innerHTML = labels;
 }
@@ -483,10 +565,12 @@ const i = Math.round(curveIndex(clientX));
 if (i < 0 || i >= history.length || i < geo.a || i > geo.b) return curveLeave();
 hover = i; drawCurve();
 const r = history[i], tip = $('tip'), bw = $('curve').getBoundingClientRect().width;
-tip.innerHTML = `Generation ${r[0]}<br><span style="color:${C.best}">■</span> best bird: ${plural(r[2], 'gap')}<br><span style="color:${C.flit}">■</span> average: ${r[1]}<br>orange bird: ${plural(r[3], 'gap')}`;
-tip.style.display = 'block';
+const sq = c => `<span style="color:${c}">■</span>`;
+let html = `Generation ${r[0]} (${F.goal(r[0])} gaps long)<br>${sq(C.coral)} coral: average ${r[1]}, best ${fmtN(r[2])}, leader ${fmtN(r[3])}<br>${sq(C.gold)} gold: average ${r[4]}, best ${fmtN(r[5])}, leader ${fmtN(r[6])}`;
+for (const t of tests) if (Math.abs(t[0] - 1 - i) < Math.max(1, (geo.b - geo.a) / geo.pw * 3)) html += `<br>Test run: coral leader ${plural(t[1], 'gap')}, gold leader ${plural(t[2], 'gap')}`;
+tip.innerHTML = html; tip.style.display = 'block';
 const px = geo.X(i) * P, left = px + 14, tw = tip.offsetWidth;
-tip.style.left = (left + tw > bw ? px - tw - 14 : left) + 'px';
+tip.style.left = (left + tw > bw ? Math.max(0, px - tw - 14) : left) + 'px';
 tip.style.top = ($('curvePlot').offsetTop + 8) + 'px';
 }
 function curveLeave() { hover = null; $('tip').style.display = 'none'; drawCurve(); }
@@ -532,10 +616,10 @@ const IN_LABELS = ['gap up / down', 'gap ahead', 'falling speed'];
 function drawBrain() {
 const [x, w, h] = pix($('brain'));
 if (w < 30 || !G) return;
-const alive = G.birds[G.watch].alive, cols = [G.x0, G.h0, [G.o0]];
-const cx = [Math.round(Math.min(64, Math.max(54, w * 0.3))), Math.round(w * 0.6), w - 30];
+const wi = G.watch, alive = G.birds[wi].alive, warm = TEAMC[team(wi)], cols = [G.x0, G.h0, [G.o0]];
+const cx = [Math.round(Math.min(64, Math.max(54, w * 0.3))), Math.round(w * 0.56), w - 50];
 const sp = Math.min(11, Math.floor((h - 8) / 5));
-const pos = cols.map(col => col.map((_, i) => [0, Math.round(h / 2 + (i - (col.length - 1) / 2) * sp)])).map((col, c) => col.map(p => [cx[c], p[1]]));
+const pos = cols.map((col, c) => col.map((_, i) => [cx[c], Math.round(h / 2 + (i - (col.length - 1) / 2) * sp)]));
 for (let c = 0; c < 2; c++) for (const a of pos[c]) for (const b of pos[c + 1]) {
 const mx = Math.round((a[0] + b[0]) / 2), col = 'rgba(230,236,255,.16)';
 pline(x, a[0] + 3, a[1], mx, a[1], col); pline(x, mx, a[1], mx, b[1], col); pline(x, mx, b[1], b[0] - 3, b[1], col);
@@ -544,10 +628,10 @@ let labels = '';
 cols.forEach((col, c) => col.forEach((v, i) => {
 const [px, py] = pos[c][i], a = clamp(v, -1, 1);
 x.fillStyle = C.paper; x.fillRect(px - 3, py - 3, 7, 7);
-x.fillStyle = a >= 0 ? `rgba(255,103,0,${0.12 + 0.88 * a})` : `rgba(42,166,216,${0.12 - 0.88 * a})`; x.fillRect(px - 2, py - 2, 5, 5);
+x.globalAlpha = 0.12 + 0.88 * Math.abs(a); x.fillStyle = a >= 0 ? warm : C.cool; x.fillRect(px - 2, py - 2, 5, 5); x.globalAlpha = 1;
 x.fillStyle = C.chalk2; x.fillRect(px - 3, py - 3, 7, 1); x.fillRect(px - 3, py + 3, 7, 1); x.fillRect(px - 3, py - 3, 1, 7); x.fillRect(px + 3, py - 3, 1, 7);
 if (c === 0) labels += span(0, py, IN_LABELS[i], `width:${(px - 7) * P}px;text-align:right;transform:translateY(-50%)`);
-if (c === 2) labels += span(px + 7, py, alive ? (v > 0 ? 'flap' : 'glide') : 'crashed', `transform:translateY(-50%);font-size:20px;font-weight:700;color:${alive && v > 0 ? 'var(--flit)' : 'var(--chalk-2)'}`);
+if (c === 2) labels += span(px + 7, py, alive ? (v > 0 ? 'flap' : 'glide') : 'crashed', `transform:translateY(-50%);font-size:20px;font-weight:700;color:${alive && v > 0 ? warm : 'var(--chalk-2)'}`);
 }));
 $('brainLabels').innerHTML = labels;
 }
@@ -560,6 +644,7 @@ if (mode === 'local') localTick(now);
 advance(now);
 drawGame(now);
 if (now - lastPanel > 100) { lastPanel = now; words(); drawBrain(); }
+if (curveDirty && now - lastCurve > 250) { curveDirty = false; lastCurve = now; drawCurve(); }
 }
 requestAnimationFrame(frame);
 document.fonts && document.fonts.ready.then(drawCurve);
